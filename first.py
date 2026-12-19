@@ -1,4 +1,6 @@
 import os
-os.system("echo 'Hello'")
+a = input()
+if a == "Netscope ip":
+    os.system("ip addr")
 
 
