@@ -1,7 +1,7 @@
 import subprocess
-def ipping():
+def ipping(ip,count):
     try:
-        result1 = subprocess.run(['ping','-w','15','-c','3','1.1.1.1'],timeout=20, capture_output=True, text=True)
+        result1 = subprocess.run(['ping','-w','15','-c',str(count),'--',ip],timeout=20, capture_output=True, text=True)
         if result1.returncode == 0:
             print(result1.stdout.strip())
         else:

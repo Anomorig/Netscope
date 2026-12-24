@@ -1,7 +1,7 @@
 import subprocess
-def domping():
+def domping(domen,count):
     try:
-        result2 = subprocess.run(['ping','-w','15','-c','3','google.com'],timeout=20, capture_output=True, text=True)
+        result2 = subprocess.run(['ping','-w','15','-c',str(count),'--',domen],timeout=20, capture_output=True, text=True)
         if result2.returncode == 0:
             print(result2.stdout.strip())
         else:
