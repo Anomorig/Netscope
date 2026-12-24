@@ -1,10 +1,7 @@
 import argparse
-import localip
-import ip4
-import  ip6
-import mac
-import ping_domen
-import ping_ip
+from ut import ip4, ip6, localip, mac, ping_domen, ping_ip
+
+
 def main():
     parser = argparse.ArgumentParser(prog="Netscope",description="Netscope")
     a = parser.add_subparsers(dest="a",required=True)
@@ -29,9 +26,9 @@ def main():
     elif args.a == 'localip':
         localip.locip()
     elif args.a == 'ping_domen':
-        ping_domen.domping(args.domen,args.count)
+        ping_domen.domping(args.domen, args.count)
     elif args.a == "ping_ip":
-        ping_ip.ipping(args.ip,args.count)
+        ping_ip.ipping(args.ip, args.count)
 
 if __name__ == "__main__":
     main()
