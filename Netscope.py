@@ -12,9 +12,9 @@ def main():
     a.add_parser('ip6', help='just ip6')
     z_ip = a.add_parser('ping_domen', help='just ping_domen')
     x_ip = a.add_parser('ping_ip', help='just ping_ip ')
-    x_ip.add_argument("-a", dest="ip", required=True,help='write your ip')
+    x_ip.add_argument("-a", dest="ip",help='write your ip',default="1.1.1.1")
     x_ip.add_argument("-c",dest="count",default=3,type=int,help='write count')
-    z_ip.add_argument("-a", dest="domen", required=True,help='write your domen')
+    z_ip.add_argument("-a", dest="domen",help='write your domen',default="google.com")
     z_ip.add_argument("-c", dest="count", default=3, type=int,help='write your count')
     args = parser.parse_args()
     if args.a == 'mac':
