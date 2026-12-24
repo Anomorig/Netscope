@@ -6,7 +6,7 @@ Netscope это моя первая утилита нацеленая на ди�
     пинг,айпи(внешний),мак адрес твоих устроиств,и локальный айпи.
 Как запускать:
 
-    python Netscope.py(command)
-    python Netscope.py (command) (flag)
-    help: python Netscope --help 
+    python Netscope.py ip4
+    python Netscope.py ping_domen -a google.com
+    help: python Netscope.py --help 
 пока запускается только в дирикторий где файлы 
