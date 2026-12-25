@@ -1,12 +1,20 @@
 import subprocess
-def ipping(ip,count):
+def ipping(ip,count,short=False):
     try:
-        result1 = subprocess.run(['ping','-w','15','-c',str(count),'--',ip],timeout=20, capture_output=True, text=True)
+        result = ['ping','-w','15','-c',str(count)]
+        if short:
+            result.append('-q')
+        result.append('--')
+        result.append(ip)
+        result1 = subprocess.run(result,timeout=20, capture_output=True, text=True)
         if result1.returncode == 0:
-            print(result1.stdout.strip())
+            if short:
+                print(result1.stdout.splitlines()[3],':',result1.stdout.splitlines()[-1].split('/')[4])
+            else:
+                print(result1.stdout.strip())
         else:
             print(result1.stderr)
     except Exception as error:
         print('error',error)
-if __name__ == "__main__":
-    ipping()
+#if __name__ == "__main__":
+    #ipping()import subprocess

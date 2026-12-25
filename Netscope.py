@@ -14,8 +14,10 @@ def main():
     x_ip = a.add_parser('ping_ip', help='just ping_ip ')
     x_ip.add_argument("-a", dest="ip",help='write your ip',default="1.1.1.1")
     x_ip.add_argument("-c",dest="count",default=3,type=int,help='write count')
+    x_ip.add_argument("-s",action="store_true",dest="short",help="answer be short")
     z_ip.add_argument("-a", dest="domen",help='write your domen',default="google.com")
     z_ip.add_argument("-c", dest="count", default=3, type=int,help='write your count')
+    z_ip.add_argument("-s", action="store_true", dest="short", help="answer be short")
     args = parser.parse_args()
     if args.a == 'mac':
         mac.checkmac()
@@ -26,9 +28,9 @@ def main():
     elif args.a == 'localip':
         localip.locip()
     elif args.a == 'ping_domen':
-        ping_domen.domping(args.domen, args.count)
+        ping_domen.domping(args.domen, args.count,args.short)
     elif args.a == "ping_ip":
-        ping_ip.ipping(args.ip, args.count)
+        ping_ip.ipping(args.ip, args.count,args.short)
 
 if __name__ == "__main__":
     main()
