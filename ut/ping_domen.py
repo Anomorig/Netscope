@@ -13,8 +13,8 @@ def domping(domen,count,short=False):
             else:
                 print(result2.stdout.strip())
         else:
-            print(result2.stderr)
-            print(result2.stdout)
+            print((result2.stderr or ''))
+            print((result2.stdout or ''))
     except Exception as error:
         print('error',error)
 

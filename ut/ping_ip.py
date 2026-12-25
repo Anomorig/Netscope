@@ -13,8 +13,8 @@ def ipping(ip,count,short=False):
             else:
                 print(result1.stdout.strip())
         else:
-            print(result1.stderr)
-            print(result1.stdout)
+            print((result1.stderr or ''))
+            print((result1.stdout or ''))
     except Exception as error:
         print('error',error)
 #if __name__ == "__main__":
