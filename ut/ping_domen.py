@@ -14,6 +14,7 @@ def domping(domen,count,short=False):
                 print(result2.stdout.strip())
         else:
             print(result2.stderr)
+            print(result2.stdout)
     except Exception as error:
         print('error',error)
 
