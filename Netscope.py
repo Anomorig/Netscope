@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import argparse
 from ut import ip4, ip6, localip, mac,ping
 
