@@ -9,10 +9,10 @@ Netscope это моя первая утилита Cli, нацеленная н�
     netscope ip4
     netscope ping -a google.com
     help: netscope -h
-`установка:
+установка:
 
     git clone https://github.com/Anomorig/Netscope
     cd Netscope
     chmod +x Netscope.py 
     ln -sf /место/где/файлы/Netscope.py ~/.local/bin/netscope
-    netscope -h`
+    netscope -h
