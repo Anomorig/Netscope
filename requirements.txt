@@ -1,1 +1,5 @@
 python-dotenv==1.2.4
+iputils or iputils-ping(Debian/Ubuntu)
+curl
+iproute2
+requests
