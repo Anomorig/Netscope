@@ -6,7 +6,7 @@ Netscope это моя первая утилита Cli, нацеленная н�
     пинг,айпи(внешний),мак адрес ,и локальный айпи.
 Как запускать:
 
-    netscope ip4
+    netscope ip
     netscope ping -a google.com
     help: netscope -h
 установка:
