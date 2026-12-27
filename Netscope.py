@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import argparse
-from ut import ip, localip, mac,ping
+from ut import ip, localip, mac, ping, tcp
 
 
 def main():
@@ -8,9 +8,10 @@ def main():
     a = parser.add_subparsers(dest="a",required=True)
     a.add_parser('mac',help='just mac')
     a.add_parser('localip', help='just localip')
+
+    url = a.add_parser("req",help="just url")
+    url.add_argument("-u",dest="url",help="write url",default="google.com")
     type_ip = a.add_parser('ip', help='just ip')
-
-
     x_ip = a.add_parser('ping', help='just ping')
     x_ip.add_argument("-a", dest="target",help='write your ip',default="1.1.1.1")
     x_ip.add_argument("-c",dest="count",default=3,type=int,help='write count')
@@ -23,7 +24,8 @@ def main():
         mac.checkmac()
     elif args.a == 'ip':
         ip.ip(args.typ,args.service)
-
+    elif args.a == "req":
+        tcp.req(args.url)
     elif args.a == 'localip':
         localip.locip()
     elif args.a == "ping":
